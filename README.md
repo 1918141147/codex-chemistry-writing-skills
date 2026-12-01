@@ -13,16 +13,17 @@
 | 版本 | 位置 | 状态与说明 |
 | --- | --- | --- |
 | 原始发布版 | 仓库根目录中的两个 Skill 文件夹 | 保留不变，用于回溯首次发布内容 |
-| [`1.1`](./1.1/) | `1.1/` | 当前最新版；SI Skill 新增 HPLC 纯度报告映射、统一表格、双报告分页和完整性核验流程 |
+| [`1.1`](./1.1/) | `1.1/` | 历史版本；SI Skill 新增 HPLC 纯度报告映射、统一表格、双报告分页和完整性核验流程 |
+| [1.2](./1.2/) | `1.2/` | 最新版。加强手稿审阅、药理图表核对和 SI 修订。 |
 
-后续更新将继续创建 `1.2`、`1.3` 等独立目录，不覆盖已经发布的版本。版本 1.1 的完整变更和安装路径见 [`1.1/README.md`](./1.1/README.md)。
+每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [1.2 更新说明](./1.2/README.md)。版本 1.1 的完整变更和安装路径见 [`1.1/README.md`](./1.1/README.md)。
 
 ### 包含的 Skills
 
 | Skill | 适用任务 | 主要产出 |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./1.1/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
-| [`edit-si-experimental-procedures`](./1.1/edit-si-experimental-procedures/) | 中文、英文或中英混合的合成记录、Scheme 条件、NMR/HRMS、HPLC 纯度报告和 SI Word 文档 | 规范化实验步骤、General Procedures、Scheme Reagents and conditions、JMC 表征段落、谱图/HRMS、HPLC 纯度报告和晶体学条目 |
+| [`jmc-manuscript-workflow`](./1.2/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
+| [`edit-si-experimental-procedures`](./1.2/edit-si-experimental-procedures/) | 中文、英文或中英混合的合成记录、Scheme 条件、NMR/HRMS、HPLC 纯度报告和 SI Word 文档 | 规范化实验步骤、General Procedures、Scheme Reagents and conditions、JMC 表征段落、谱图/HRMS、HPLC 纯度报告和晶体学条目 |
 
 ### 如何选择
 
@@ -118,6 +119,7 @@
 
 ```text
 codex-chemistry-writing-skills/
+├── 1.2/  # latest
 ├── 1.1/
 │   ├── README.md
 │   ├── edit-si-experimental-procedures/
@@ -153,8 +155,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 最新版子目录为：
 
 ```text
-1.1/jmc-manuscript-workflow
-1.1/edit-si-experimental-procedures
+1.2/jmc-manuscript-workflow
+1.2/edit-si-experimental-procedures
 ```
 
 #### 方法二：手动安装
@@ -182,6 +184,10 @@ $edit-si-experimental-procedures 将这些中文实验记录整理为 JMC SI 英
 ```text
 先用 $jmc-manuscript-workflow 完成主文和 SAR，再用 $edit-si-experimental-procedures 按相同化合物编号更新 SI Word；最后检查 Scheme、方法和表征是否一致。
 ```
+
+### 1.2 更新重点
+
+主文新增按范围标注和修订、CCK-8 板内归一化及 Western blot 图文核对。SI 新增批注处理、核磁图注及 HRMS 角标规范，并完善 CIF 缺项和 HPLC 编号更正流程。详见 [1.2 更新说明](./1.2/README.md)。
 
 ### 1.1 更新重点
 
@@ -213,16 +219,17 @@ Both skills are evidence-first: the author's accepted manuscript, raw laboratory
 | Version | Location | Status and scope |
 | --- | --- | --- |
 | Original release | Skill folders at the repository root | Preserved unchanged for release history |
-| [`1.1`](./1.1/) | `1.1/` | Latest version; adds HPLC purity-report mapping, standardized tables, two-report pagination, and integrity checks to the SI skill |
+| [`1.1`](./1.1/) | `1.1/` | Previous version; adds HPLC purity-report mapping, standardized tables, two-report pagination, and integrity checks to the SI skill |
+| [1.2](./1.2/) | `1.2/` | Latest. Adds manuscript review, pharmacology figure checks, and SI revisions. |
 
-Future updates will use new directories such as `1.2` and `1.3` instead of overwriting published versions. See [`1.1/README.md`](./1.1/README.md) for the complete version 1.1 scope and installation paths.
+Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [1.2 release notes](./1.2/README.md). See [`1.1/README.md`](./1.1/README.md) for the complete version 1.1 scope and installation paths.
 
 ### Included skills
 
 | Skill | Best for | Main outputs |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./1.1/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
-| [`edit-si-experimental-procedures`](./1.1/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS data, HPLC purity reports, and SI Word assembly | Experimental procedures, General Procedures, Scheme Reagents and conditions, JMC characterization, compound-grouped spectra/HRMS, HPLC purity reports, and crystallographic entries |
+| [`jmc-manuscript-workflow`](./1.2/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
+| [`edit-si-experimental-procedures`](./1.2/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS data, HPLC purity reports, and SI Word assembly | Experimental procedures, General Procedures, Scheme Reagents and conditions, JMC characterization, compound-grouped spectra/HRMS, HPLC purity reports, and crystallographic entries |
 
 ### Choosing a skill
 
@@ -263,6 +270,7 @@ Future updates will use new directories such as `1.2` and `1.3` instead of overw
 
 ```text
 codex-chemistry-writing-skills/
+├── 1.2/  # latest
 ├── 1.1/
 │   ├── README.md
 │   ├── edit-si-experimental-procedures/
@@ -296,8 +304,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 The latest skill subdirectories are:
 
 ```text
-1.1/jmc-manuscript-workflow
-1.1/edit-si-experimental-procedures
+1.2/jmc-manuscript-workflow
+1.2/edit-si-experimental-procedures
 ```
 
 #### Option 2: Manual installation
@@ -325,6 +333,10 @@ $edit-si-experimental-procedures Convert these mixed-language laboratory records
 ```text
 Use $jmc-manuscript-workflow for the main text and SAR, then use $edit-si-experimental-procedures to update the SI Word file with the same compound numbering and cross-check the Scheme, procedures, and characterization.
 ```
+
+### Version 1.2 highlights
+
+Adds scoped manuscript revisions, plate-normalized CCK-8 checks, Western blot review, and SI guidance for comments, NMR captions, HRMS typography, CIF gaps, and corrected HPLC identifiers. See the [1.2 release notes](./1.2/README.md).
 
 ### Version 1.1 highlights
 
