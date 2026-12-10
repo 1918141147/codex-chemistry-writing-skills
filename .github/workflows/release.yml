@@ -1,0 +1,39 @@
+name: Release Bundle
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package versioned release ZIP
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          mkdir -p dist
+          if [ -d "${VER}" ]; then
+            (cd "${VER}" && zip -r "../dist/codex-chemistry-writing-skills-${TAG}.zip" .)
+            if [ -f "${VER}/README.md" ]; then
+              cp "${VER}/README.md" dist/RELEASE_NOTES.md
+            fi
+          else
+            zip -r "dist/codex-chemistry-writing-skills-${TAG}.zip" . -x ".git/*" ".github/*" "dist/*"
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          body_path: dist/RELEASE_NOTES.md
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

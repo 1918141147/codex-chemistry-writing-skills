@@ -14,16 +14,17 @@
 | --- | --- | --- |
 | 原始发布版 | 仓库根目录中的两个 Skill 文件夹 | 保留不变，用于回溯首次发布内容 |
 | [`1.1`](./1.1/) | `1.1/` | 历史版本；SI Skill 新增 HPLC 纯度报告映射、统一表格、双报告分页和完整性核验流程 |
-| [1.2](./1.2/) | `1.2/` | 最新版。加强手稿审阅、药理图表核对和 SI 修订。 |
+| [`1.2`](./1.2/) | `1.2/` | 历史版本；加强手稿审阅、药理图表核对和 SI 修订 |
+| [**1.3**](./1.3/) | `1.3/` | 最新版。SI 技能内置跨平台 Mnova 只读批导出（去 Y 轴/原标题/紫框、1H/13C 统一小数、2D 对齐 1D 范围、13C 3/4 峰高、同步提 `NMR_extracted.txt`）与脱敏 Word 原生目录模板。 |
 
-每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [1.2 更新说明](./1.2/README.md)。版本 1.1 的完整变更和安装路径见 [`1.1/README.md`](./1.1/README.md)。
+每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [1.3 更新说明](./1.3/README.md)。版本 1.2 和 1.1 的完整变更见 [`1.2/README.md`](./1.2/README.md) 与 [`1.1/README.md`](./1.1/README.md)。
 
 ### 包含的 Skills
 
 | Skill | 适用任务 | 主要产出 |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./1.2/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
-| [`edit-si-experimental-procedures`](./1.2/edit-si-experimental-procedures/) | 中文、英文或中英混合的合成记录、Scheme 条件、NMR/HRMS、HPLC 纯度报告和 SI Word 文档 | 规范化实验步骤、General Procedures、Scheme Reagents and conditions、JMC 表征段落、谱图/HRMS、HPLC 纯度报告和晶体学条目 |
+| [`jmc-manuscript-workflow`](./1.3/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
+| [`edit-si-experimental-procedures`](./1.3/edit-si-experimental-procedures/) | 中文、英文或中英混合的合成记录、Scheme 条件、NMR/HRMS、HPLC 纯度报告、Mnova/Bruker 自动导出和 SI Word 文档 | 规范化实验步骤、General Procedures、Scheme Reagents and conditions、JMC 表征段落、`NMR_extracted.txt`、出版级谱图、HRMS/HPLC/晶体学条目与原生目录 SI Word |
 
 ### 如何选择
 
@@ -119,7 +120,8 @@
 
 ```text
 codex-chemistry-writing-skills/
-├── 1.2/  # latest
+├── 1.3/  # latest
+├── 1.2/
 ├── 1.1/
 │   ├── README.md
 │   ├── edit-si-experimental-procedures/
@@ -155,8 +157,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 最新版子目录为：
 
 ```text
-1.2/jmc-manuscript-workflow
-1.2/edit-si-experimental-procedures
+1.3/jmc-manuscript-workflow
+1.3/edit-si-experimental-procedures
 ```
 
 #### 方法二：手动安装
@@ -184,6 +186,10 @@ $edit-si-experimental-procedures 将这些中文实验记录整理为 JMC SI 英
 ```text
 先用 $jmc-manuscript-workflow 完成主文和 SAR，再用 $edit-si-experimental-procedures 按相同化合物编号更新 SI Word；最后检查 Scheme、方法和表征是否一致。
 ```
+
+### 1.3 更新重点
+
+SI 技能新增跨电脑、跨 Agent 通用的确定性脚本与脱敏母版：`prepare_nmr_assets.py` + `mnova_export.qs` 只读调用 Mnova 14 自动导出 `NMR_extracted.txt`（1H 2 位 / 13C 1 位小数及正确 *J* 值）和出版级谱图（无 Y 轴、无原标题、无多重峰紫框、智能对称视野、2D 自动对齐 1D 范围、13C 峰高约占 3/4）；`build_si_from_manifest.py` 基于内置 `jmc-si-template.docx` 生成含第 2 页 Word 原生目录的 SI 并自动清理临时图片。详见 [1.3 更新说明](./1.3/README.md)。
 
 ### 1.2 更新重点
 
@@ -220,16 +226,17 @@ Both skills are evidence-first: the author's accepted manuscript, raw laboratory
 | --- | --- | --- |
 | Original release | Skill folders at the repository root | Preserved unchanged for release history |
 | [`1.1`](./1.1/) | `1.1/` | Previous version; adds HPLC purity-report mapping, standardized tables, two-report pagination, and integrity checks to the SI skill |
-| [1.2](./1.2/) | `1.2/` | Latest. Adds manuscript review, pharmacology figure checks, and SI revisions. |
+| [`1.2`](./1.2/) | `1.2/` | Previous version; adds manuscript review, pharmacology figure checks, and SI revisions |
+| [**1.3**](./1.3/) | `1.3/` | Latest. Adds portable read-only Mnova/Bruker NMR scripts (`NMR_extracted.txt`, clean spectra, 2D-to-1D range sync, 13C 3/4 height) and a sanitized Word SI template with native Page 2 TOC. |
 
-Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [1.2 release notes](./1.2/README.md). See [`1.1/README.md`](./1.1/README.md) for the complete version 1.1 scope and installation paths.
+Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [1.3 release notes](./1.3/README.md). See [`1.2/README.md`](./1.2/README.md) and [`1.1/README.md`](./1.1/README.md) for previous release notes.
 
 ### Included skills
 
 | Skill | Best for | Main outputs |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./1.2/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
-| [`edit-si-experimental-procedures`](./1.2/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS data, HPLC purity reports, and SI Word assembly | Experimental procedures, General Procedures, Scheme Reagents and conditions, JMC characterization, compound-grouped spectra/HRMS, HPLC purity reports, and crystallographic entries |
+| [`jmc-manuscript-workflow`](./1.3/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
+| [`edit-si-experimental-procedures`](./1.3/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS data, HPLC purity reports, Mnova/Bruker batch export, and SI Word assembly | Experimental procedures, General Procedures, Scheme Reagents and conditions, JMC characterization, `NMR_extracted.txt`, clean spectra, HRMS/HPLC/crystallographic entries, and native-TOC SI Word |
 
 ### Choosing a skill
 
@@ -270,7 +277,8 @@ Each release has its own version directory. See [GitHub Releases](https://github
 
 ```text
 codex-chemistry-writing-skills/
-├── 1.2/  # latest
+├── 1.3/  # latest
+├── 1.2/
 ├── 1.1/
 │   ├── README.md
 │   ├── edit-si-experimental-procedures/
@@ -304,8 +312,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 The latest skill subdirectories are:
 
 ```text
-1.2/jmc-manuscript-workflow
-1.2/edit-si-experimental-procedures
+1.3/jmc-manuscript-workflow
+1.3/edit-si-experimental-procedures
 ```
 
 #### Option 2: Manual installation
@@ -333,6 +341,10 @@ $edit-si-experimental-procedures Convert these mixed-language laboratory records
 ```text
 Use $jmc-manuscript-workflow for the main text and SAR, then use $edit-si-experimental-procedures to update the SI Word file with the same compound numbering and cross-check the Scheme, procedures, and characterization.
 ```
+
+### Version 1.3 highlights
+
+Adds a portable, read-only Mnova 14 / Bruker NMR script pipeline and a sanitized Word SI template to `edit-si-experimental-procedures`: extracts `NMR_extracted.txt`, exports publication-clean spectra (no 1D Y-axis, no raw title, no multiplet boxes, 1H 2-decimal / 13C 1-decimal labels, 2D-to-1D range sync, 13C 3/4 peak height), and builds `.docx` SI files with a native Page 2 Word TOC and automatic cleanup. See the [1.3 release notes](./1.3/README.md).
 
 ### Version 1.2 highlights
 
