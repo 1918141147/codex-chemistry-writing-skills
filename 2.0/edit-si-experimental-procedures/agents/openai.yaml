@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Chemistry SI & Thesis Appendix"
+  short_description: "Assemble JMC/ACS SI or Chinese thesis appendices from NMR, HRMS, IR, ECD, and X-ray data"
+  default_prompt: "Use $edit-si-experimental-procedures to organize these analytical data folders (NMR, HRMS, IR, UV/ECD, X-ray CIF) and/or synthesis notes into either a Chinese thesis appendix (thesis_zh) or a JMC/ACS English Supporting Information (jmc_en)."

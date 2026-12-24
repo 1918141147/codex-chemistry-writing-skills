@@ -15,16 +15,17 @@
 | 原始发布版 | 仓库根目录中的两个 Skill 文件夹 | 保留不变，用于回溯首次发布内容 |
 | [`1.1`](./1.1/) | `1.1/` | 历史版本；SI Skill 新增 HPLC 纯度报告映射、统一表格、双报告分页和完整性核验流程 |
 | [`1.2`](./1.2/) | `1.2/` | 历史版本；加强手稿审阅、药理图表核对和 SI 修订 |
-| [**1.3**](./1.3/) | `1.3/` | 最新版。SI 技能内置跨平台 Mnova 只读批导出（去 Y 轴/原标题/紫框、1H/13C 统一小数、2D 对齐 1D 范围、13C 3/4 峰高、同步提 `NMR_extracted.txt`）与脱敏 Word 原生目录模板。 |
+| [`1.3`](./1.3/) | `1.3/` | 历史版本。SI 技能内置跨平台 Mnova 只读批导出（去 Y 轴/原标题/紫框、1H/13C 统一小数、2D 对齐 1D 范围、13C 3/4 峰高、同步提 `NMR_extracted.txt`）与脱敏 Word 原生目录模板。 |
+| [**2.0**](./2.0/) | `2.0/` | **最新版**。SI 技能支持双主题模板（`jmc_en` + 新增 `thesis_zh` 中文学位论文附录）、全模态一键组装（NMR + HRMS PDF/图/`.docx` + IR + UV/ECD + 单晶 CIF/图）、统一 `¹H` ~70% 缩放（排除水/溶剂/TMS 峰）、缺失/冲突黄色高亮、默认纯净双文件输出（`.docx` + `NMR_extracted.txt`）及模板彻底脱敏。 |
 
-每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [1.3 更新说明](./1.3/README.md)。版本 1.2 和 1.1 的完整变更见 [`1.2/README.md`](./1.2/README.md) 与 [`1.1/README.md`](./1.1/README.md)。
+每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [2.0 更新说明](./2.0/README.md)。历史版本变更见 [`1.3/README.md`](./1.3/README.md)、[`1.2/README.md`](./1.2/README.md) 与 [`1.1/README.md`](./1.1/README.md)。
 
 ### 包含的 Skills
 
 | Skill | 适用任务 | 主要产出 |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./1.3/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
-| [`edit-si-experimental-procedures`](./1.3/edit-si-experimental-procedures/) | 中文、英文或中英混合的合成记录、Scheme 条件、NMR/HRMS、HPLC 纯度报告、Mnova/Bruker 自动导出和 SI Word 文档 | 规范化实验步骤、General Procedures、Scheme Reagents and conditions、JMC 表征段落、`NMR_extracted.txt`、出版级谱图、HRMS/HPLC/晶体学条目与原生目录 SI Word |
+| [`jmc-manuscript-workflow`](./2.0/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
+| [`edit-si-experimental-procedures`](./2.0/edit-si-experimental-procedures/) | 合成记录、Scheme 条件、NMR/HRMS（PDF/图/`.docx`）、IR、UV/ECD、HPLC、单晶 CIF/图自动组装与双主题 Word SI/学位论文附录 | 规范化实验步骤、Scheme 条件、`NMR_extracted.txt`、出版级谱图、可编辑 HRMS 表、单晶三线表及双主题 Word（`jmc_en` / `thesis_zh`） |
 
 ### 如何选择
 
@@ -120,7 +121,8 @@
 
 ```text
 codex-chemistry-writing-skills/
-├── 1.3/  # latest
+├── 2.0/  # latest
+├── 1.3/
 ├── 1.2/
 ├── 1.1/
 │   ├── README.md
@@ -157,8 +159,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 最新版子目录为：
 
 ```text
-1.3/jmc-manuscript-workflow
-1.3/edit-si-experimental-procedures
+2.0/jmc-manuscript-workflow
+2.0/edit-si-experimental-procedures
 ```
 
 #### 方法二：手动安装
@@ -186,6 +188,10 @@ $edit-si-experimental-procedures 将这些中文实验记录整理为 JMC SI 英
 ```text
 先用 $jmc-manuscript-workflow 完成主文和 SAR，再用 $edit-si-experimental-procedures 按相同化合物编号更新 SI Word；最后检查 Scheme、方法和表征是否一致。
 ```
+
+### 2.0 更新重点
+
+`edit-si-experimental-procedures` 升级为双主题、全模态一键组装且全面脱敏的版本：新增 `thesis_zh` 中文学位论文附录模板（A4 非对称装订边距、奇偶页交替页眉、`附录2` 独立分节页眉、`图 S{n}.` / `表 S{n}.` 自动域）；新增 `auto_build_si.py` 与 `parse_cif.py` 支持 NMR + HRMS（PDF/图/`.docx`）+ IR + UV/ECD + 单晶 CIF/图跨文件夹精确优先匹配与单图+6列表连续 2 图/页排版；统一 `¹H` ~70% 缩放（排除水/溶剂/TMS 峰）；仅对真正缺失/冲突项标黄高亮；默认仅输出 `.docx` + `NMR_extracted.txt`；彻底清除模板 XML 个人信息元数据。详见 [2.0 更新说明](./2.0/README.md)。
 
 ### 1.3 更新重点
 
@@ -227,16 +233,17 @@ Both skills are evidence-first: the author's accepted manuscript, raw laboratory
 | Original release | Skill folders at the repository root | Preserved unchanged for release history |
 | [`1.1`](./1.1/) | `1.1/` | Previous version; adds HPLC purity-report mapping, standardized tables, two-report pagination, and integrity checks to the SI skill |
 | [`1.2`](./1.2/) | `1.2/` | Previous version; adds manuscript review, pharmacology figure checks, and SI revisions |
-| [**1.3**](./1.3/) | `1.3/` | Latest. Adds portable read-only Mnova/Bruker NMR scripts (`NMR_extracted.txt`, clean spectra, 2D-to-1D range sync, 13C 3/4 height) and a sanitized Word SI template with native Page 2 TOC. |
+| [`1.3`](./1.3/) | `1.3/` | Previous version. Adds portable read-only Mnova/Bruker NMR scripts (`NMR_extracted.txt`, clean spectra, 2D-to-1D range sync, 13C 3/4 height) and a sanitized Word SI template with native Page 2 TOC. |
+| [**2.0**](./2.0/) | `2.0/` | **Latest.** Upgrades SI skill with dual templates (`jmc_en` + `thesis_zh`), one-command multi-modality assembly (NMR, HRMS PDF/image/`.docx`, IR, UV/ECD, X-ray CIF/image), uniform ~70% ¹H scaling (excluding TMS/solvent/water), targeted yellow highlights for missing/conflicting fields, clean 2-file output (`.docx` + `NMR_extracted.txt`), and full template XML metadata sanitization. |
 
-Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [1.3 release notes](./1.3/README.md). See [`1.2/README.md`](./1.2/README.md) and [`1.1/README.md`](./1.1/README.md) for previous release notes.
+Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [2.0 release notes](./2.0/README.md). See [`1.3/README.md`](./1.3/README.md), [`1.2/README.md`](./1.2/README.md), and [`1.1/README.md`](./1.1/README.md) for previous release notes.
 
 ### Included skills
 
 | Skill | Best for | Main outputs |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./1.3/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
-| [`edit-si-experimental-procedures`](./1.3/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS data, HPLC purity reports, Mnova/Bruker batch export, and SI Word assembly | Experimental procedures, General Procedures, Scheme Reagents and conditions, JMC characterization, `NMR_extracted.txt`, clean spectra, HRMS/HPLC/crystallographic entries, and native-TOC SI Word |
+| [`jmc-manuscript-workflow`](./2.0/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
+| [`edit-si-experimental-procedures`](./2.0/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS (PDF/image/`.docx`), IR, UV/ECD, HPLC, X-ray CIF/image assembly, and dual-profile Word output | Procedures, Scheme conditions, `NMR_extracted.txt`, clean spectra, editable HRMS tables, three-line X-ray tables, and dual-profile Word (`jmc_en` / `thesis_zh`) |
 
 ### Choosing a skill
 
@@ -277,7 +284,8 @@ Each release has its own version directory. See [GitHub Releases](https://github
 
 ```text
 codex-chemistry-writing-skills/
-├── 1.3/  # latest
+├── 2.0/  # latest
+├── 1.3/
 ├── 1.2/
 ├── 1.1/
 │   ├── README.md
@@ -312,8 +320,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 The latest skill subdirectories are:
 
 ```text
-1.3/jmc-manuscript-workflow
-1.3/edit-si-experimental-procedures
+2.0/jmc-manuscript-workflow
+2.0/edit-si-experimental-procedures
 ```
 
 #### Option 2: Manual installation
@@ -341,6 +349,10 @@ $edit-si-experimental-procedures Convert these mixed-language laboratory records
 ```text
 Use $jmc-manuscript-workflow for the main text and SAR, then use $edit-si-experimental-procedures to update the SI Word file with the same compound numbering and cross-check the Scheme, procedures, and characterization.
 ```
+
+### Version 2.0 highlights
+
+Upgrades `edit-si-experimental-procedures` with dual Word templates (`jmc_en` + `thesis_zh`), a one-command multi-modality pipeline (`auto_build_si.py` + `parse_cif.py` + `build_si_manifest.py`) for NMR, HRMS (PDF/image/`.docx`), IR, UV/ECD, and X-ray CIF/images, uniform ~70% ¹H scaling (excluding TMS, solvent, and water peaks), targeted yellow highlights for missing/conflicting fields, spotless 2-file default output (`.docx` + `NMR_extracted.txt`), and full XML metadata sanitization. See the [2.0 release notes](./2.0/README.md).
 
 ### Version 1.3 highlights
 
