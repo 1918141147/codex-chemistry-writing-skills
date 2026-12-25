@@ -16,16 +16,17 @@
 | [`1.1`](./1.1/) | `1.1/` | 历史版本；SI Skill 新增 HPLC 纯度报告映射、统一表格、双报告分页和完整性核验流程 |
 | [`1.2`](./1.2/) | `1.2/` | 历史版本；加强手稿审阅、药理图表核对和 SI 修订 |
 | [`1.3`](./1.3/) | `1.3/` | 历史版本。SI 技能内置跨平台 Mnova 只读批导出（去 Y 轴/原标题/紫框、1H/13C 统一小数、2D 对齐 1D 范围、13C 3/4 峰高、同步提 `NMR_extracted.txt`）与脱敏 Word 原生目录模板。 |
-| [**2.0**](./2.0/) | `2.0/` | **最新版**。SI 技能支持双主题模板（`jmc_en` + 新增 `thesis_zh` 中文学位论文附录）、全模态一键组装（NMR + HRMS PDF/图/`.docx` + IR + UV/ECD + 单晶 CIF/图）、统一 `¹H` ~70% 缩放（排除水/溶剂/TMS 峰）、缺失/冲突黄色高亮、默认纯净双文件输出（`.docx` + `NMR_extracted.txt`）及模板彻底脱敏。 |
+| [**2.0**](./2.0/) | `2.0/` | 历史版本。SI 技能支持双主题模板（`jmc_en` + 新增 `thesis_zh` 中文学位论文附录）、全模态一键组装（NMR + HRMS PDF/图/`.docx` + IR + UV/ECD + 单晶 CIF/图）、统一 `¹H` ~70% 缩放（排除水/溶剂/TMS 峰）、缺失/冲突黄色高亮、默认纯净双文件输出（`.docx` + `NMR_extracted.txt`）及模板彻底脱敏。 |
+| [**2.0.7**](./2.0.7/) | `2.0.7/` | **最新版**。修复 Windows 一键安装脚本闪退与 Python 自动安装失败 Bug（纯英文 `.bat` + `install_windows.ps1`、先装 Skill、多镜像静默装 Python `3.12.10` 同窗口续跑、新增 `.dsh` 检测）；新增 `--auto-multiplets {off,auto,force}`（¹H 保守白名单自动多重峰归并）。 |
 
-每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [2.0 更新说明](./2.0/README.md)。历史版本变更见 [`1.3/README.md`](./1.3/README.md)、[`1.2/README.md`](./1.2/README.md) 与 [`1.1/README.md`](./1.1/README.md)。
+每个版本保存在独立目录。最新版见 [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) 和 [2.0.7 更新说明](./2.0.7/README.md)。历史版本变更见 [`2.0/README.md`](./2.0/README.md)、[`1.3/README.md`](./1.3/README.md)、[`1.2/README.md`](./1.2/README.md) 与 [`1.1/README.md`](./1.1/README.md)。
 
 ### 包含的 Skills
 
 | Skill | 适用任务 | 主要产出 |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./2.0/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
-| [`edit-si-experimental-procedures`](./2.0/edit-si-experimental-procedures/) | 合成记录、Scheme 条件、NMR/HRMS（PDF/图/`.docx`）、IR、UV/ECD、HPLC、单晶 CIF/图自动组装与双主题 Word SI/学位论文附录 | 规范化实验步骤、Scheme 条件、`NMR_extracted.txt`、出版级谱图、可编辑 HRMS 表、单晶三线表及双主题 Word（`jmc_en` / `thesis_zh`） |
+| [`jmc-manuscript-workflow`](./2.0.7/jmc-manuscript-workflow/) | 天然产物半合成、类似物优化、SAR、药理验证以及 JMC Word 手稿的新稿撰写、续修和数据核对 | 主文结构与论证、Introduction、Results and Discussion、SAR、药理叙事、图表/图注同步、引用与 Word 格式检查 |
+| [`edit-si-experimental-procedures`](./2.0.7/edit-si-experimental-procedures/) | 合成记录、Scheme 条件、NMR/HRMS（PDF/图/`.docx`）、IR、UV/ECD、HPLC、单晶 CIF/图自动组装与双主题 Word SI/学位论文附录 | 规范化实验步骤、Scheme 条件、`NMR_extracted.txt`、出版级谱图、可编辑 HRMS 表、单晶三线表及双主题 Word（`jmc_en` / `thesis_zh`） |
 
 ### 如何选择
 
@@ -121,7 +122,8 @@
 
 ```text
 codex-chemistry-writing-skills/
-├── 2.0/  # latest
+├── 2.0.7/  # latest
+├── 2.0/
 ├── 1.3/
 ├── 1.2/
 ├── 1.1/
@@ -159,8 +161,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 最新版子目录为：
 
 ```text
-2.0/jmc-manuscript-workflow
-2.0/edit-si-experimental-procedures
+2.0.7/jmc-manuscript-workflow
+2.0.7/edit-si-experimental-procedures
 ```
 
 #### 方法二：手动安装
@@ -188,6 +190,10 @@ $edit-si-experimental-procedures 将这些中文实验记录整理为 JMC SI 英
 ```text
 先用 $jmc-manuscript-workflow 完成主文和 SAR，再用 $edit-si-experimental-procedures 按相同化合物编号更新 SI Word；最后检查 Scheme、方法和表征是否一致。
 ```
+
+### 2.0.7 更新重点
+
+修复 Windows 一键安装脚本 `一键安装环境.bat` 因兜底标签括号导致的闪退（退出码 `255`、Skill 零复制）及 `winget` 失败/重启阻塞问题，升级为纯英文 `.bat` 启动器 + `install_windows.ps1`（UTF-8 BOM，先装 Skill、多源静默装 Python `3.12.10` 并同窗口续跑、新增 `.dsh` 检测与清华/阿里云/PyPI 多镜像安装）；并新增 `--auto-multiplets {off,auto,force}` ¹H 保守白名单自动多重峰归并。详见 [2.0.7 更新说明](./2.0.7/README.md)。
 
 ### 2.0 更新重点
 
@@ -234,16 +240,17 @@ Both skills are evidence-first: the author's accepted manuscript, raw laboratory
 | [`1.1`](./1.1/) | `1.1/` | Previous version; adds HPLC purity-report mapping, standardized tables, two-report pagination, and integrity checks to the SI skill |
 | [`1.2`](./1.2/) | `1.2/` | Previous version; adds manuscript review, pharmacology figure checks, and SI revisions |
 | [`1.3`](./1.3/) | `1.3/` | Previous version. Adds portable read-only Mnova/Bruker NMR scripts (`NMR_extracted.txt`, clean spectra, 2D-to-1D range sync, 13C 3/4 height) and a sanitized Word SI template with native Page 2 TOC. |
-| [**2.0**](./2.0/) | `2.0/` | **Latest.** Upgrades SI skill with dual templates (`jmc_en` + `thesis_zh`), one-command multi-modality assembly (NMR, HRMS PDF/image/`.docx`, IR, UV/ECD, X-ray CIF/image), uniform ~70% ¹H scaling (excluding TMS/solvent/water), targeted yellow highlights for missing/conflicting fields, clean 2-file output (`.docx` + `NMR_extracted.txt`), and full template XML metadata sanitization. |
+| [**2.0**](./2.0/) | `2.0/` | Previous version. Upgrades SI skill with dual templates (`jmc_en` + `thesis_zh`), one-command multi-modality assembly (NMR, HRMS PDF/image/`.docx`, IR, UV/ECD, X-ray CIF/image), uniform ~70% ¹H scaling (excluding TMS/solvent/water), targeted yellow highlights for missing/conflicting fields, clean 2-file output (`.docx` + `NMR_extracted.txt`), and full template XML metadata sanitization. |
+| [**2.0.7**](./2.0.7/) | `2.0.7/` | **Latest.** Fixes Windows `.bat` installer parenthesis crash and Python auto-install failures (ASCII launcher + `install_windows.ps1`, Skill-first install, multi-mirror silent Python `3.12.10` with same-session `PATH` refresh, `.dsh` detection); adds `--auto-multiplets {off,auto,force}` for ¹H NMR. |
 
-Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [2.0 release notes](./2.0/README.md). See [`1.3/README.md`](./1.3/README.md), [`1.2/README.md`](./1.2/README.md), and [`1.1/README.md`](./1.1/README.md) for previous release notes.
+Each release has its own version directory. See [GitHub Releases](https://github.com/1918141147/codex-chemistry-writing-skills/releases/latest) and the [2.0.7 release notes](./2.0.7/README.md). See [`2.0/README.md`](./2.0/README.md), [`1.3/README.md`](./1.3/README.md), [`1.2/README.md`](./1.2/README.md), and [`1.1/README.md`](./1.1/README.md) for previous release notes.
 
 ### Included skills
 
 | Skill | Best for | Main outputs |
 | --- | --- | --- |
-| [`jmc-manuscript-workflow`](./2.0/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
-| [`edit-si-experimental-procedures`](./2.0/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS (PDF/image/`.docx`), IR, UV/ECD, HPLC, X-ray CIF/image assembly, and dual-profile Word output | Procedures, Scheme conditions, `NMR_extracted.txt`, clean spectra, editable HRMS tables, three-line X-ray tables, and dual-profile Word (`jmc_en` / `thesis_zh`) |
+| [`jmc-manuscript-workflow`](./2.0.7/jmc-manuscript-workflow/) | New drafts, continuing revisions, SAR, pharmacology, Word editing, and reconciliation of natural-product analogue manuscripts | Manuscript architecture, Introduction, Results and Discussion, SAR, pharmacology narrative, figure/table synchronization, citations, and Word QA |
+| [`edit-si-experimental-procedures`](./2.0.7/edit-si-experimental-procedures/) | Raw synthesis records, Scheme conditions, NMR/HRMS (PDF/image/`.docx`), IR, UV/ECD, HPLC, X-ray CIF/image assembly, and dual-profile Word output | Procedures, Scheme conditions, `NMR_extracted.txt`, clean spectra, editable HRMS tables, three-line X-ray tables, and dual-profile Word (`jmc_en` / `thesis_zh`) |
 
 ### Choosing a skill
 
@@ -284,7 +291,8 @@ Each release has its own version directory. See [GitHub Releases](https://github
 
 ```text
 codex-chemistry-writing-skills/
-├── 2.0/  # latest
+├── 2.0.7/  # latest
+├── 2.0/
 ├── 1.3/
 ├── 1.2/
 ├── 1.1/
@@ -320,8 +328,8 @@ https://github.com/1918141147/codex-chemistry-writing-skills
 The latest skill subdirectories are:
 
 ```text
-2.0/jmc-manuscript-workflow
-2.0/edit-si-experimental-procedures
+2.0.7/jmc-manuscript-workflow
+2.0.7/edit-si-experimental-procedures
 ```
 
 #### Option 2: Manual installation
@@ -349,6 +357,10 @@ $edit-si-experimental-procedures Convert these mixed-language laboratory records
 ```text
 Use $jmc-manuscript-workflow for the main text and SAR, then use $edit-si-experimental-procedures to update the SI Word file with the same compound numbering and cross-check the Scheme, procedures, and characterization.
 ```
+
+### Version 2.0.7 highlights
+
+Fixes the Windows one-click `.bat` installer parenthesis crash (exit code `255`, zero files copied) and Python/`winget` failures by switching to a pure-ASCII `.bat` launcher + `install_windows.ps1` (UTF-8 BOM, Skill-first copy, `.dsh` detection, multi-source silent Python `3.12.10` with same-session `PATH` refresh, and multi-mirror pip fallback). Adds `--auto-multiplets {off,auto,force}` for conservative ¹H multiplet grouping in unpicked or partially picked `.mnova` spectra. See the [2.0.7 release notes](./2.0.7/README.md).
 
 ### Version 2.0 highlights
 
